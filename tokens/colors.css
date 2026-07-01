@@ -1,0 +1,77 @@
+/* Dreivital — Color tokens
+   Primary brand blue #0692D4 · Warm neutral #C6BFB6 · White · Ink black.
+   Base scales first, then semantic aliases. */
+:root {
+  /* ── Brand blue — ONE blue only: #0692D4 ───────────────────────
+     Per brand direction, the page uses a single blue. The lighter
+     "tint" steps map to warm neutrals and the darker steps map to ink /
+     charcoal, so #0692D4 is the only blue tone that ever appears.       */
+  --brand-50:  #f4f1ec;  /* warm neutral tint surface (was light blue) */
+  --brand-100: #ece7df;  /* warm neutral */
+  --brand-200: #e0d9cd;  /* warm neutral */
+  --brand-300: #0692d4;  /* the blue — accents on dark (eyebrow, stars) */
+  --brand-400: #0692d4;  /* the blue */
+  --brand-500: #0692d4;  /* ★ primary — Dreivital CI blue */
+  --brand-600: #0692d4;  /* the blue (links / icons / CTAs) */
+  --brand-700: #0692d4;  /* the blue (numbers / chip text) */
+  --brand-800: #0b1418;  /* ink — text on tint */
+  --brand-900: #0b1418;  /* ink — text on tint */
+  --brand-950: #0b1f3a;  /* deep navy — hero / dark sections */
+
+  /* ── Warm sand / neutral scale (anchored on #C6BFB6) ───────── */
+  --sand-50:  #faf8f5;
+  --sand-100: #f3efea;
+  --sand-200: #e7e0d7;
+  --sand-300: #d6cdc1;
+  --sand-400: #c6bfb6;  /* ★ brand warm neutral */
+  --sand-500: #a89f92;
+  --sand-600: #877e70;
+
+  /* ── Ink / grey neutrals ───────────────────────────────────── */
+  --ink-900: #000000;  /* ★ brand text black */
+  --ink-800: #0b1418;
+  --ink-700: #232b30;
+  --ink-600: #3a4248;
+  --ink-500: #5b646a;
+  --ink-400: #838c92;
+  --ink-300: #aab2b7;
+  --ink-200: #d4d9dc;
+  --ink-100: #e9ecee;
+  --ink-50:  #f5f7f8;
+  --white:   #ffffff;
+
+  /* ── Status ────────────────────────────────────────────────── */
+  --success: #2f9e6f;
+  --warning: #e0922f;
+  --danger:  #d2503c;
+
+  /* ── Semantic aliases ──────────────────────────────────────── */
+  --brand:            var(--brand-500);
+  --brand-strong:     var(--brand-600);
+  --brand-deep:       var(--brand-950);
+
+  --bg:               var(--white);
+  --bg-warm:          var(--sand-50);
+  --bg-sand:          var(--sand-400);
+  --bg-deep:          var(--brand-950);
+  --bg-tint:          var(--brand-50);
+
+  --surface-card:     var(--white);
+  --surface-warm:     var(--sand-100);
+  --surface-sand:     var(--sand-400);
+  --surface-deep:     var(--brand-950);
+  --surface-tint:     var(--brand-50);
+
+  --text-strong:      var(--ink-800);
+  --text-body:        var(--ink-600);
+  --text-muted:       var(--ink-500);
+  --text-on-deep:     var(--white);
+  --text-on-deep-dim: rgba(255,255,255,0.66);
+  --text-on-sand:     var(--ink-800);
+
+  --border:           rgba(11,20,24,0.10);
+  --border-strong:    rgba(11,20,24,0.16);
+  --border-on-deep:   rgba(255,255,255,0.16);
+
+  --focus-ring:       rgba(6,146,212,0.45);
+}

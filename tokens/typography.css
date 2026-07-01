@@ -1,0 +1,41 @@
+/* Dreivital — Typography tokens
+   Display/Headlines: Geist · Body: Inter Tight · Editorial accent: Newsreader italic */
+:root {
+  /* Families (classified as font by name) */
+  --font-display: "Geist", "Helvetica Neue", Arial, sans-serif;
+  --font-body:    "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --font-accent:  "Newsreader", Georgia, "Times New Roman", serif; /* italic editorial accent — global default */
+  --font-mono:    ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* Weights */
+  --w-light:   300;
+  --w-regular: 400;
+  --w-medium:  500;
+  --w-semibold:600;
+  --w-bold:    700;
+  --w-extra:   800;
+
+  /* Type scale (clamped, fluid) */
+  --fs-display:  clamp(2.75rem, 1.6rem + 4.6vw, 5rem);
+  --fs-h1:       clamp(2.25rem, 1.5rem + 2.8vw, 3.5rem);
+  --fs-h2:       clamp(1.75rem, 1.2rem + 1.9vw, 2.5rem);
+  --fs-h3:       clamp(1.3rem, 1.05rem + 0.9vw, 1.6rem);
+  --fs-h4:       1.2rem;
+  --fs-lead:     clamp(1.05rem, 0.98rem + 0.4vw, 1.25rem);
+  --fs-body:     1rem;
+  --fs-sm:       0.9375rem;
+  --fs-xs:       0.8125rem;
+  --fs-eyebrow:  0.78rem;
+
+  /* Line heights */
+  --lh-tight:   1.04;
+  --lh-snug:    1.18;
+  --lh-normal:  1.5;
+  --lh-relaxed: 1.66;
+
+  /* Letter spacing */
+  --ls-tight:   -0.02em;
+  --ls-snug:    -0.01em;
+  --ls-normal:  0;
+  --ls-eyebrow: 0.14em;
+}

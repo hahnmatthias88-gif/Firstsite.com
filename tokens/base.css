@@ -1,0 +1,32 @@
+/* Dreivital — Base element defaults (minimal, opt-in via .ds-prose where needed) */
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 140ms;
+  --dur: 240ms;
+  --dur-slow: 520ms;
+}
+
+/* Body font default weight — Inter Tight at 400 (regular) */
+body { font-weight: 400; }
+
+.ds-on-deep { color: var(--text-on-deep); }
+
+/* Editorial accent helper: italic Newsreader inside a Geist headline.
+   Any <em> inside a heading automatically becomes the editorial accent. */
+h1 em, h2 em, h3 em, .ds-accent {
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-weight: var(--w-regular);
+  letter-spacing: 0;
+}
+
+/* Eyebrow label */
+.ds-eyebrow {
+  font-family: var(--font-body);
+  font-weight: var(--w-semibold);
+  font-size: var(--fs-eyebrow);
+  letter-spacing: var(--ls-eyebrow);
+  text-transform: uppercase;
+  color: var(--brand);
+}

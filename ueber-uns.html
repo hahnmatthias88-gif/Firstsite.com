@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Über uns · Dreivital CH</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="styles.css" />
+<style>
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:var(--font-body);background:#fff;color:var(--text-strong);-webkit-font-smoothing:antialiased;}
+  a{color:inherit;}
+  img{background:var(--brand-100);}
+  .dv-burger{display:none;}
+  @media (max-width: 940px){
+    .dv-nav{display:none !important;}
+    .dv-header-cta{display:none !important;}
+    .dv-burger{display:inline-flex !important;}
+    .dv-hero-grid, .dv-2col{grid-template-columns:1fr !important;}
+    .dv-3col, .dv-values{grid-template-columns:1fr 1fr !important;}
+    .dv-foot{grid-template-columns:1fr 1fr !important;}
+  }
+  @media (max-width: 620px){
+    .dv-3col, .dv-values{grid-template-columns:1fr !important;}
+    .dv-foot{grid-template-columns:1fr !important;}
+  }
+</style>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="_ds_bundle.js"></script>
+<script>
+  window.IMG = {
+    heroPoster: "https://dreivital.ch/wp-content/uploads/2024/10/6-dreivital-ch_3500srgb-DSCG6261_cElisa-Moosbrugger.jpg",
+    mission:    "assets/photo-back-child.jpg",
+    v1: "assets/photo-back-hands.jpg",
+    v2: "assets/photo-back-child.jpg",
+    v3: "assets/photo-senso-pro.jpg",
+    v4: "assets/photo-foi-lying.jpg",
+  };
+  let _fb = 0;
+  document.addEventListener('error', (e) => {
+    const t = e.target;
+    if (t && t.tagName === 'IMG' && !t.dataset.fb) {
+      t.dataset.fb = '1';
+      t.src = 'https://picsum.photos/seed/dvu' + (_fb++) + '/800/600';
+    }
+  }, true);
+</script>
+<link id="gfont-Fira-Sans" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;500;600;700&amp;display=swap">
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel" src="icons.jsx"></script>
+<script type="text/babel" src="sections-top.jsx"></script>
+<script type="text/babel" src="sections-bottom.jsx"></script>
+<script type="text/babel" data-presets="react">
+  const DSU = window.DreivitalDesignSystem_1e15d1;
+  const { Button: BtnU, Pill: PillU, IconBubble: BubbleU, SectionHeading: HeadU, Card: CardU } = DSU;
+  const IconU = window.Icon;
+  const ContU = window.DVContainer;
+  const IMGU = window.IMG;
+
+  // ───────────────────────── Hero + Imagefilm ─────────────────────────
+  function UeberHero() {
+    return (
+      <section style={{ background: "var(--brand-950)", color: "#fff", paddingTop: 88 }}>
+        <ContU style={{ paddingTop: 56, paddingBottom: 64 }}>
+          <PillU variant="onDeep" icon={IconU.leaf({ size: 15 })}>Über uns · Kompetenzzentrum</PillU>
+          <h1 style={{ margin: "22px 0 0", fontFamily: "var(--font-display)", fontWeight: 600, fontSize: "var(--fs-h1)", lineHeight: 1.05, letterSpacing: "-0.025em", maxWidth: 720 }}>
+            Ein Kompetenzzentrum, das <em style={{ fontFamily: "Geist" }}>zuhört</em>, bevor es behandelt
+          </h1>
+          <p style={{ margin: "20px 0 0", maxWidth: 560, fontFamily: "var(--font-body)", fontSize: "var(--fs-lead)", lineHeight: 1.66, color: "var(--text-on-deep-dim)" }}>
+            Lerne Dreivital, unser Team und unsere Haltung kennen — im kurzen Imagefilm und in den Werten, die unsere tägliche Arbeit prägen.
+          </p>
+
+          {/* Video */}
+          <div style={{ marginTop: 40, position: "relative", borderRadius: "var(--radius-2xl)", overflow: "hidden", aspectRatio: "16/9", boxShadow: "var(--shadow-lg)", background: "#000" }}>
+            <video
+              controls
+              playsInline
+              poster={IMGU.heroPoster}
+              style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+            >
+              <source src="" type="video/mp4" />
+            </video>
+            <div style={{
+              position: "absolute", left: 18, bottom: 18, display: "inline-flex", alignItems: "center", gap: 8,
+              background: "rgba(11,20,24,0.55)", backdropFilter: "blur(4px)", borderRadius: "999px", padding: "7px 14px",
+              pointerEvents: "none",
+            }}>
+              <span style={{ fontFamily: "monospace", fontSize: "0.74rem", color: "rgba(255,255,255,0.85)" }}>
+                Platzhalter: Imagefilm — Video-Datei hier einbinden (MP4, 16:9)
+              </span>
+            </div>
+          </div>
+        </ContU>
+      </section>
+    );
+  }
+
+  // ───────────────────────── Mission & Haltung ─────────────────────────
+  function MissionHaltung() {
+    return (
+      <section style={{ background: "#fff", padding: "var(--section-y) 0" }}>
+        <ContU>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 56, alignItems: "start" }} className="dv-2col">
+            <div>
+              <span style={{ fontFamily: "var(--font-body)", fontWeight: 600, fontSize: "var(--fs-eyebrow)", letterSpacing: "var(--ls-eyebrow)", textTransform: "uppercase", color: "var(--brand-600)" }}>Unsere Mission</span>
+              <h2 style={{ margin: "16px 0 0", fontFamily: "var(--font-display)", fontWeight: 600, fontSize: "var(--fs-h2)", lineHeight: "var(--lh-snug)", letterSpacing: "var(--ls-tight)", color: "var(--text-strong)" }}>
+                Menschen in Heerbrugg zurück zu <em>Beweglichkeit</em> und Lebensqualität begleiten
+              </h2>
+              <p style={{ margin: "18px 0 0", fontFamily: "var(--font-body)", fontSize: "var(--fs-lead)", lineHeight: "var(--lh-relaxed)", color: "var(--text-body)" }}>
+                Wir verbinden Physiotherapie, Training und Vitalangebote unter einem Dach, damit unsere Patient:innen schmerzfrei, selbstbestimmt und mit Freude am Alltag leben können — heute und langfristig.
+              </p>
+            </div>
+            <div>
+              <span style={{ fontFamily: "var(--font-body)", fontWeight: 600, fontSize: "var(--fs-eyebrow)", letterSpacing: "var(--ls-eyebrow)", textTransform: "uppercase", color: "var(--brand-600)" }}>Unsere Haltung</span>
+              <h2 style={{ margin: "16px 0 0", fontFamily: "var(--font-display)", fontWeight: 600, fontSize: "var(--fs-h2)", lineHeight: "var(--lh-snug)", letterSpacing: "var(--ls-tight)", color: "var(--text-strong)" }}>
+                Der Mensch kommt bei uns <em>vor</em> der Diagnose!
+              </h2>
+              <p style={{ margin: "18px 0 0", fontFamily: "var(--font-body)", fontSize: "var(--fs-lead)", lineHeight: "var(--lh-relaxed)", color: "var(--text-body)" }}>
+                Wir hören zu, bevor wir behandeln, und suchen die Ursache statt nur das Symptom zu lindern. Empathisch, ehrlich und auf Augenhöhe — das prägt jedes Gespräch und jede Behandlung bei Dreivital.
+              </p>
+            </div>
+          </div>
+        </ContU>
+      </section>
+    );
+  }
+
+  // ───────────────────────── Werte / Values ─────────────────────────
+  function Werte() {
+    const values = [
+      { image: IMGU.v1, title: "Menschlichkeit", text: "Wir nehmen jeden Menschen ernst, bevor wir seine Diagnose betrachten. Zuhören steht bei uns am Anfang jeder Behandlung — nicht am Ende. So entsteht Vertrauen, das über den Termin hinaus trägt." },
+      { image: IMGU.v2, title: "Ganzheitlichkeit", text: "Körper, Alltag und Lebensweise gehören für uns zusammen. Wir behandeln nie nur das Symptom, sondern immer den ganzen Menschen — mit all seinen Zielen und Gewohnheiten." },
+      { image: IMGU.v3, title: "Kompetenz", text: "Fundiertes Fachwissen nach FOI, laufende Weiterbildung und moderne Trainingsgeräte wie SensoPro sichern die Qualität unserer Arbeit — Tag für Tag, Patient für Patient." },
+      { image: IMGU.v4, title: "Verantwortung", text: "Wir begleiten dich von der ersten Abklärung bis zum eigenständigen Training — verbindlich, ehrlich und mit echtem Interesse an deinem Fortschritt." },
+    ];
+    return (
+      <section style={{ background: "var(--bg-warm)", padding: "var(--section-y) 0" }}>
+        <ContU>
+          <HeadU align="center" eyebrow="Was uns leitet" lead="Vier Werte, die unsere Arbeit im Kompetenzzentrum jeden Tag prägen.">
+            Unsere <em>Werte</em>
+          </HeadU>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 22, marginTop: 48 }} className="dv-values">
+            {values.map((v) => (
+              <CardU key={v.title} variant="white" media={v.image} mediaHeight={170} padding={22} hover>
+                <div style={{ fontFamily: "var(--font-display)", fontWeight: 600, fontSize: "1.05rem", color: "var(--text-strong)" }}>{v.title}</div>
+                <p style={{ margin: "10px 0 0", fontFamily: "var(--font-body)", fontSize: "0.88rem", lineHeight: 1.6, color: "var(--text-body)" }}>{v.text}</p>
+              </CardU>
+            ))}
+          </div>
+        </ContU>
+      </section>
+    );
+  }
+
+  // ───────────────────────── CTA ─────────────────────────
+  function UeberCTA() {
+    return (
+      <section style={{ background: "var(--brand-950)", padding: "var(--section-y) 0" }}>
+        <ContU style={{ textAlign: "center" }}>
+          <PillU variant="onDeep" icon={IconU.activity({ size: 15 })} style={{ margin: "0 auto" }}>Bereit für den nächsten Schritt?</PillU>
+          <h2 style={{ margin: "22px auto 0", maxWidth: 680, fontFamily: "var(--font-display)", fontWeight: 600, fontSize: "var(--fs-h2)", lineHeight: "var(--lh-snug)", letterSpacing: "var(--ls-tight)", color: "#fff" }}>
+            Lerne uns persönlich kennen — <em>vereinbare deinen Termin</em>
+          </h2>
+          <p style={{ margin: "16px auto 0", maxWidth: 520, fontFamily: "var(--font-body)", fontSize: "var(--fs-lead)", lineHeight: 1.6, color: "var(--text-on-deep-dim)" }}>
+            Ob Erstgespräch, Therapie oder Training — wir freuen uns, dich im Kompetenzzentrum in Heerbrugg zu begrüssen.
+          </p>
+          <div style={{ marginTop: 32 }}>
+            <a href="kontakt.html" style={{ textDecoration: "none" }}>
+              <BtnU variant="white" size="lg" arrow>Termin buchen</BtnU>
+            </a>
+          </div>
+        </ContU>
+      </section>
+    );
+  }
+
+  function App(){
+    return (
+      <>
+        <window.DVHeader />
+        <main>
+          <UeberHero />
+          <MissionHaltung />
+          <Werte />
+          <UeberCTA />
+        </main>
+        <window.DVFooter />
+      </>
+    );
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>

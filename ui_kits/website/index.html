@@ -1,0 +1,96 @@
+<!-- @dsCard group="Website" viewport="1280x880" name="Startseite (v1 · Live)" subtitle="Dreivital homepage — the live homepage of the site" -->
+<!-- @startingPoint section="Website" subtitle="Full Dreivital homepage" viewport="1280x880" -->
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Dreivital CH · Physiotherapie Heerbrugg</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="../../styles.css" />
+<style>
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:var(--font-body);background:#fff;color:var(--text-strong);-webkit-font-smoothing:antialiased;}
+  a{color:inherit;}
+  img{background:var(--brand-100);}
+  /* Responsive collapse */
+  .dv-burger{display:none;}
+  @media (max-width: 940px){
+    .dv-nav{display:none !important;}
+    .dv-header-cta{display:none !important;}
+    .dv-burger{display:inline-flex !important;}
+    .dv-hero-grid, .dv-2col{grid-template-columns:1fr !important;}
+    .dv-3col{grid-template-columns:1fr 1fr !important;}
+    .dv-foot{grid-template-columns:1fr 1fr !important;}
+    .dv-process-step{grid-template-columns:1fr !important;}
+    .dv-process-image{order:-1;min-height:200px !important;}
+  }
+  @media (max-width: 620px){
+    .dv-3col{grid-template-columns:1fr !important;}
+    .dv-hero-badge{position:static !important;margin-top:16px;}
+    .dv-foot{grid-template-columns:1fr !important;}
+  }
+</style>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<script>
+  // Image set (Unsplash). Any failed load falls back to a seeded picsum image.
+    const U = (id, w=900) => 'https://images.unsplash.com/photo-'+id+'?w='+w+'&q=80&auto=format&fit=crop';
+  window.IMG = {
+    hero:    "https://dreivital.ch/wp-content/uploads/2024/10/6-dreivital-ch_3500srgb-DSCG6261_cElisa-Moosbrugger.jpg",
+    physio:  "../../assets/photo-physio-foot.jpg",
+    training:"../../assets/photo-mtt-training.jpg",
+    vital:   "../../assets/photo-foi-lying.jpg",
+    why:     "../../assets/photo-back-child.jpg",
+    proc1:   "../../assets/photo-physio-foot.jpg",
+    proc2:   "../../assets/photo-foi-lying.jpg",
+    proc3:   "../../assets/photo-mtt-training.jpg",
+    s1:      "../../assets/photo-back-hands.jpg",
+    s2:      "../../assets/photo-mtt-training.jpg",
+    s3:      "../../assets/photo-stosswellen.jpg",
+    s4:      "../../assets/photo-kinder.jpg",
+    s5:      U("1559757175-7b21e7afdd29"),
+    s6:      "../../assets/photo-foi-lying.jpg",
+  };
+  let _fb = 0;
+  document.addEventListener('error', (e) => {
+    const t = e.target;
+    if (t && t.tagName === 'IMG' && !t.dataset.fb) {
+      t.dataset.fb = '1';
+      t.src = 'https://picsum.photos/seed/dv' + (_fb++) + '/800/600';
+    }
+  }, true);
+</script>
+<link id="gfont-Fira-Sans" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;500;600;700&amp;display=swap">
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel" src="icons.jsx"></script>
+<script type="text/babel" src="sections-top.jsx"></script>
+<script type="text/babel" src="sections-bottom.jsx"></script>
+<script type="text/babel" data-presets="react">
+  function App(){
+    return (
+      <>
+        <window.DVHeader />
+        <main>
+          <window.DVHero />
+          <window.DVApproach />
+          <window.DVOfferings />
+          <window.DVWhy />
+          <window.DVProcess />
+          <window.DVServices />
+          <window.DVTestimonial />
+          <window.DVContact />
+        </main>
+        <window.DVFooter />
+      </>
+    );
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>

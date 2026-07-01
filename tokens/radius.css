@@ -1,0 +1,11 @@
+/* Dreivital — Corner radii
+   Brand language is soft & rounded (see Template inspiration). */
+:root {
+  --radius-xs:   6px;
+  --radius-sm:   10px;
+  --radius-md:   16px;
+  --radius-lg:   24px;   /* default card */
+  --radius-xl:   32px;   /* large feature cards */
+  --radius-2xl:  44px;   /* hero panels */
+  --radius-pill: 999px;  /* buttons, chips, eyebrows */
+}

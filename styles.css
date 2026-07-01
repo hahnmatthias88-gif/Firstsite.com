@@ -1,0 +1,10 @@
+/* Dreivital CH — Design System
+   Global entry point. Consumers link this one file.
+   Keep this file as @import lines only. */
+@import "tokens/fonts.css";
+@import "tokens/colors.css";
+@import "tokens/typography.css";
+@import "tokens/spacing.css";
+@import "tokens/radius.css";
+@import "tokens/shadow.css";
+@import "tokens/base.css";
